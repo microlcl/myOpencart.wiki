@@ -50,3 +50,7 @@ upload zip file appear error ‘could not connect...’
 Solve link:
 
 http://www.opencart.com/index.php?route=extension/extension/info&extension_id=18892
+### 三、网银在线(已测试通过)
+Download link:
+
+http://www.opencart.com/index.php?route=extension/extension/info&extension_id=20170&path=3&filter_license=0&filter_download_id=37&page=2
