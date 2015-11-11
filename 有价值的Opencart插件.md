@@ -12,12 +12,19 @@ unzip the pack,and upload all file to your website root.
 fill in with
 
 Language Name: 简体中文
+
 Code: zh_CN
+
 Locale: zh_CN.UTF-8,zh_CN,zh-cn,china
+
 Image: cn.png
+
 Directory: zh-CN
+
 Filename: zh-CN
+
 Status: Enabled (启动)
+
 Sort Order: 任意数字
 
 填写后按 Save 存档
@@ -27,12 +34,19 @@ Sort Order: 任意数字
 select：System -> Settings ->Edit-> Local
 
 Language: 简体中文
+
 Administration Language: 简体中文
-### 二、支付宝转账
+### 二、支付宝转账中文版（测试已通过）
 1、download and setup link:
+
 http://blog.chinaopencart.com/installation-tutorial-of-opencart-extension-alipay-transfer-payment-gateway/
+
 Notes:
+
 Extension->Extension Installe-> Upload
+
 upload zip file appear error ‘could not connect...’
+
 Solve link:
+
 http://www.opencart.com/index.php?route=extension/extension/info&extension_id=18892
