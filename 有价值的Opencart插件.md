@@ -28,3 +28,11 @@ select：System -> Settings ->Edit-> Local
 
 Language: 简体中文
 Administration Language: 简体中文
+### 二、支付宝转账
+1、download and setup link:
+http://blog.chinaopencart.com/installation-tutorial-of-opencart-extension-alipay-transfer-payment-gateway/
+Notes:
+Extension->Extension Installe-> Upload
+upload zip file appear error ‘could not connect...’
+Solve link:
+http://www.opencart.com/index.php?route=extension/extension/info&extension_id=18892
