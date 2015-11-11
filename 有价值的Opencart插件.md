@@ -36,7 +36,7 @@ select：System -> Settings ->Edit-> Local
 Language: 简体中文
 
 Administration Language: 简体中文
-### 二、支付宝转账中文版（测试已通过）
+### 二、支付宝转账中文版（已测试通过）
 1、download and setup link:
 
 http://blog.chinaopencart.com/installation-tutorial-of-opencart-extension-alipay-transfer-payment-gateway/
