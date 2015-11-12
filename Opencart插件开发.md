@@ -46,6 +46,11 @@
 ## 5.快速虚拟MOD（vqmod）
 
 插件的安装和使用中需要用到的一个小工具。
+安装方法是：
+解压上传vqmod文件夹到opencart网站根目录下
+确保 vqmod 和 vqmod/vqcache/ 可写 （服务器是755或777）
+确保 /index.php和/admin/index.php 可写
+访问 http://你的域名/vqmod/install/ 安装
 
 链接：
 
