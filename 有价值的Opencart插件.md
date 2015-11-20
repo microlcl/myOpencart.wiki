@@ -69,3 +69,13 @@ https://ibm.box.com/s/865bohi8zfpsyyqyl1x321as9f4rs3fo
 
 下载压缩包，里面有安装说明文档及截图
 
+### 六、PayPal
+
+PayPal Express Checkout配置说明:
+
+http://www.yunxiu.org/blog/article/4549.htm
+
+PayPal Payments Standard配置说明:
+
+http://my.oschina.net/u/991572/blog/174165?fromerr=9A0npPTN
+
