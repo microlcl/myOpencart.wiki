@@ -157,6 +157,8 @@ PS:这里registery是opencart核心的设计模式，它是一个单例，把所
 catalog/view/theme/default/template/common/header.tpl
 
 在原来会员登录的上面追加下面代码：
+
+
         &lt;li class=&quot;dropdown&quot;&gt;
 		
 			&lt;a href=&quot;&lt;?php echo $account; ?&gt;&quot; title=&quot;&lt;?php echo $text_merchantAccount; ?&gt;&quot; class=&quot;dropdown-toggle&quot; data-toggle=&quot;dropdown&quot;&gt;
