@@ -26,7 +26,7 @@
 
 2.登录
 
-这两点以下详细分析如下。
+这两点详细分析如下。
 
 ### 注册：
 
@@ -81,24 +81,24 @@
 
 首页是根目录Index页面，它负责装载所有首页信息和一些共通的信息，和我们相关的有以下代码：
 
-// Customer
+    // Customer
 
-$customer = new Customer($registry);
+    $customer = new Customer($registry);
 
-$registry->set('customer', $customer);
+    $registry->set('customer', $customer);
 
 
 这步是装载买家信息，调用Customer这个类来实现，我们可以模仿写一个Merchant类（卖家模块），
 
 这里涉及到DB的访问，于是我们暂时先追加四个表，模仿customer关联的表进行创建就可以，分别为：
 
-merchant
+    merchant
 
-merchant_ip
+    merchant_ip
 
-merchant_transaction
+    merchant_transaction
 
-merchant_reward
+    merchant_reward
 
 这里表的创建方法，比如merchant，
 
@@ -109,11 +109,11 @@ merchant_reward
 
 这个时候我们就可以将Merchant信息加载进来了，和上面同样的代码：
 
-// Merchant
+    // Merchant
 
-$merchant = new Merchant($registry);
+    $merchant = new Merchant($registry);
 
-$registry->set('merchant', $merchant);
+    $registry->set('merchant', $merchant);
 
 
 PS:这里registery是opencart核心的设计模式，它是一个单例，把所有数据/模块都关联（注册）在一起的一个模块。
@@ -121,13 +121,13 @@ PS:这里registery是opencart核心的设计模式，它是一个单例，把所
 
 上面只是加载卖家模块，还有模块状态判断的代码，如下：
 
-// Merchant Group
+    // Merchant Group
 
-if ($merchant->isLogged()) {
+    if ($merchant->isLogged()) {
 
-	$config->set('config_merchant_group_id', $merchant->getGroupId());
+	    $config->set('config_merchant_group_id', $merchant->getGroupId());
 
-}
+    }
 
 ### 2.语言（Language）
 
@@ -141,11 +141,11 @@ if ($merchant->isLogged()) {
 
 里面追加变量：
 
-$_['text_merchantAccount']       = '卖家中心';
-
-$_['text_merchantRegister']      = '卖家注册';
-
-$_['text_merchantLogin']         = '卖家登陆';
+    $_['text_merchantAccount']       = '卖家中心';
+    
+    $_['text_merchantRegister']      = '卖家注册';
+    
+    $_['text_merchantLogin']         = '卖家登陆';
 
 英语版的这里就不说了，一个样。
 
