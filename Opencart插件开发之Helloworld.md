@@ -187,5 +187,4 @@ catalog/view/theme/default/template/common/header.tpl
 
 
 OK，现在我们实现了非常非常小的一部分功能，后续可以继续进行商家注册/登录这两个功能的实现（在上面3里页面上实际链接的
-
 action：merchantRegister，merchantLogin）
