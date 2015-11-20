@@ -17,7 +17,7 @@ oc_product_discount:商品的折扣信息，可以在商品管理中设置折扣
 用户组表述：oc_customer_group_description，用户组表的基本信息。
 ）能够设定不同的折扣。
 
-oc_product_filter:暂时不知道干啥的。
+oc_product_filter:产品过滤信息表，暂时没有弄清这块业务逻辑。
 
 oc_product_image:产品图片表。
 
