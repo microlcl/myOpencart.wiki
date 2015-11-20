@@ -205,5 +205,8 @@ catalog/view/theme/default/template/common/header.tpl
 
 
 
-OK，现在我们实现了非常非常小的一部分功能，后续可以继续进行商家注册/登录这两个功能的实现（在上面3里页面上实际链接的
-action：merchantRegister，merchantLogin）
+OK，现在我们实现了非常非常小的一部分功能，大家可以看到，即使是这么小的一个改动，也涉及到了M，V，C，L这四部分的开发。
+其他的功能修改也是类似过程，由于时间的关系我也没有深入研究，大家一块努力吧。
+
+
+PS：后续可以进行商家注册/登录这两个功能的实现（在上面3里页面上实际链接的action：merchantRegister，merchantLogin）
