@@ -54,3 +54,18 @@ http://www.opencart.com/index.php?route=extension/extension/info&extension_id=18
 Download link:
 
 http://www.opencart.com/index.php?route=extension/extension/info&extension_id=20170&path=3&filter_license=0&filter_download_id=37&page=2
+### 四、支付宝直接到账
+download link:
+
+https://ibm.box.com/s/tunrjqcx5un64hx20n934yc598pmxp5x
+
+下载压缩包，里面有安装说明文档及截图
+
+### 五、支付宝担保交易
+
+download link:
+
+https://ibm.box.com/s/865bohi8zfpsyyqyl1x321as9f4rs3fo
+
+下载压缩包，里面有安装说明文档及截图
+
