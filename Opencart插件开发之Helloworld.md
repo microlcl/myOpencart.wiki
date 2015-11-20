@@ -104,20 +104,7 @@ $_['text_merchantLogin']         = '卖家登陆';
 打开页面文件：
 catalog/view/theme/default/template/common/header.tpl
 在原来会员登录的上面追加下面代码：
-        <li class="dropdown"><a href="<?php echo $account; ?>" title="<?php echo $text_merchantAccount; ?>" class="dropdown-toggle" data-toggle="dropdown"><i class="fa fa-user"></i> <span class="hidden-xs hidden-sm hidden-md"><?php echo $text_merchantAccount; ?></span> <span class="caret"></span></a>
-          <ul class="dropdown-menu dropdown-menu-right">
-            <?php if ($logged) { ?>
-            <li><a href="<?php echo $account; ?>"><?php echo $text_merchantAccount; ?></a></li>
-            <li><a href="<?php echo $order; ?>"><?php echo $text_order; ?></a></li>
-            <li><a href="<?php echo $transaction; ?>"><?php echo $text_transaction; ?></a></li>
-            <li><a href="<?php echo $download; ?>"><?php echo $text_download; ?></a></li>
-            <li><a href="<?php echo $logout; ?>"><?php echo $text_logout; ?></a></li>
-            <?php } else { ?>
-            <li><a href="<?php echo $merchantRegister; ?>"><?php echo $text_merchantRegister; ?></a></li>
-            <li><a href="<?php echo $merchantLogin; ?>"><?php echo $text_merchantLogin; ?></a></li>
-            <?php } ?>
-          </ul>
-        </li>
+![https://ibm.box.com/s/weds0ih102b7cce5pap2rfkconsgycvy](https://ibm.box.com/s/weds0ih102b7cce5pap2rfkconsgycvy)
 
 ### 4.控制（Controller）
 模块,语言和显示部分已经搭建好之后，最后剩下控制的部分:
@@ -133,4 +120,4 @@ catalog/view/theme/default/template/common/header.tpl
 		}
 
 
-OK，现在我们实现完了非常非常小的一小部分功能，后续可以继续进行商家注册/登录这两个功能的实现（在上面3里页面上实际链接的action：merchantRegister，merchantLogin）
+OK，现在我们实现了非常非常小的一部分功能，后续可以继续进行商家注册/登录这两个功能的实现（在上面3里页面上实际链接的action：merchantRegister，merchantLogin）
