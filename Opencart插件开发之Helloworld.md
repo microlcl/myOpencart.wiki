@@ -2,7 +2,7 @@
 没有太多时间来实现这个东西，偶尔转向做这个的时候，思路总是被打断，
 所以这个wiki做的比较匆忙，成果非常简陋，还望大家能够理解。
 
-如何用opencart做一个helloworld的插件，并且囊括DB操作，
+如何用opencart做一个helloworld的插件，
 我其实也没有什么太好的入手点，后来我想，与其去做一个意义不大的helloworld，
 还不如干脆开始着手进行我们的初步目标：多商家平台插件。
 
@@ -54,4 +54,83 @@
 
 这样基本上可以实现我们预期的目标，有什么不合适的地方大家可以进行讨论。
 
-### 今天先记录到这里，明天我会继续把第一步里的商户注册这个功能进行初步实现，到时候再继续。
+
+
+好了，上面就是实现这个插件的大概思路，
+我们先来尝试一下实现最简单的主页面head部分，卖家用户登陆/注册显示这个功能，
+
+想要修改一个页面首先要定位这个页面的代码，分别从MVCL四个方面进行变更：
+
+### 1.模块（Module）
+首页是根目录Index页面，它负责装载所有首页信息和一些共通的信息，和我们相关的有以下代码：
+// Customer
+$customer = new Customer($registry);
+$registry->set('customer', $customer);
+
+这步是装载买家信息，调用Customer这个类来实现，我们可以模仿写一个Merchant类（卖家模块），
+这里涉及到DB的访问，于是我们暂时先追加四个表，模仿customer关联的表进行创建就可以，分别为：
+merchant
+merchant_ip
+merchant_transaction
+merchant_reward
+这里表的创建方法，比如merchant，
+可以通过PhpMyAdmin工具点开该schema下的DB，找到customer表，选operation选项
+最右边有个copy table to，给它改个名字，选上Structure Only就OK了，表中的详细项目名称变更就不说了。
+
+这个时候我们就可以将Merchant信息加载进来了，和上面同样的代码：
+// Merchant
+$merchant = new Merchant($registry);
+$registry->set('merchant', $merchant);
+
+PS:这里registery是opencart核心的设计模式，它是一个单例，把所有数据/模块都关联（注册）在一起的一个模块。
+
+上面只是加载卖家模块，还有模块状态判断的代码，如下：
+// Merchant Group
+if ($merchant->isLogged()) {
+	$config->set('config_merchant_group_id', $merchant->getGroupId());
+}
+### 2.语言（Language）
+上面是模块加载部分，我们搭好了比较粗糙的框架，下面开始Language部分的变更了，
+首先打开所有language语言包下面的header.php页面，比如：
+/catalog/language/zh-CN/common/header.php
+/catalog/language/english/common/header.php
+里面追加变量：
+$_['text_merchantAccount']       = '卖家中心';
+$_['text_merchantRegister']      = '卖家注册';
+$_['text_merchantLogin']         = '卖家登陆';
+英语版的这里就不说了，一个样。
+
+### 3.显示(View)
+打开页面文件：
+catalog/view/theme/default/template/common/header.tpl
+在原来会员登录的上面追加下面代码：
+        <li class="dropdown"><a href="<?php echo $account; ?>" title="<?php echo $text_merchantAccount; ?>" class="dropdown-toggle" data-toggle="dropdown"><i class="fa fa-user"></i> <span class="hidden-xs hidden-sm hidden-md"><?php echo $text_merchantAccount; ?></span> <span class="caret"></span></a>
+          <ul class="dropdown-menu dropdown-menu-right">
+            <?php if ($logged) { ?>
+            <li><a href="<?php echo $account; ?>"><?php echo $text_merchantAccount; ?></a></li>
+            <li><a href="<?php echo $order; ?>"><?php echo $text_order; ?></a></li>
+            <li><a href="<?php echo $transaction; ?>"><?php echo $text_transaction; ?></a></li>
+            <li><a href="<?php echo $download; ?>"><?php echo $text_download; ?></a></li>
+            <li><a href="<?php echo $logout; ?>"><?php echo $text_logout; ?></a></li>
+            <?php } else { ?>
+            <li><a href="<?php echo $merchantRegister; ?>"><?php echo $text_merchantRegister; ?></a></li>
+            <li><a href="<?php echo $merchantLogin; ?>"><?php echo $text_merchantLogin; ?></a></li>
+            <?php } ?>
+          </ul>
+        </li>
+
+### 4.控制（Controller）
+模块,语言和显示部分已经搭建好之后，最后剩下控制的部分:
+打开home的控制器：/catalog/controller/common/header.php
+加上如下代码：
+		//Merchant Login
+		if ($this->merchant->isLogged()) {
+			echo 'merchant login! need to turn to admin pages';
+		} else {
+			$data['text_merchantAccount'] = $this->language->get('text_merchantAccount');
+			$data['text_merchantRegister'] = $this->language->get('text_merchantRegister');
+			$data['text_merchantLogin'] = $this->language->get('text_merchantLogin');
+		}
+
+
+OK，现在我们实现完了非常非常小的一小部分功能，后续可以继续进行商家注册/登录这两个功能的实现（在上面3里页面上实际链接的action：merchantRegister，merchantLogin）
