@@ -185,7 +185,7 @@ catalog/view/theme/default/template/common/header.tpl
 
 模块,语言和显示部分已经搭建好之后，最后剩下控制的部分:
 
-打开home的控制器：/catalog/controller/common/header.php
+打开header的控制器：/catalog/controller/common/header.php
 
 加上如下代码：
 
