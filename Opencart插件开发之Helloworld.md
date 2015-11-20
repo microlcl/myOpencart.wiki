@@ -89,8 +89,10 @@
 
 
 这步是装载买家信息，调用Customer这个类来实现，我们可以模仿写一个Merchant类（卖家模块），
+并且放入和Customer同样的位置，如下：
+/system/library/merchant.php
 
-这里涉及到DB的访问，于是我们暂时先追加四个表，模仿customer关联的表进行创建就可以，分别为：
+由于创建该类的时候涉及到DB的访问，于是我们暂时先追加四个表，模仿customer关联的表进行创建就可以，分别为：
 
     merchant
 
