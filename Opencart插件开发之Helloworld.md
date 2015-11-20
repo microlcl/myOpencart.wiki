@@ -157,19 +157,42 @@ PS:这里registery是opencart核心的设计模式，它是一个单例，把所
 catalog/view/theme/default/template/common/header.tpl
 
 在原来会员登录的上面追加下面代码：
-        &lt;li class=&quot;dropdown&quot;&gt;&lt;a href=&quot;&lt;?php echo $account; ?&gt;&quot; title=&quot;&lt;?php echo $text_merchantAccount; ?&gt;&quot; class=&quot;dropdown-toggle&quot; data-toggle=&quot;dropdown&quot;&gt;&lt;i class=&quot;fa fa-user&quot;&gt;&lt;/i&gt; &lt;span class=&quot;hidden-xs hidden-sm hidden-md&quot;&gt;&lt;?php echo $text_merchantAccount; ?&gt;&lt;/span&gt; &lt;span class=&quot;caret&quot;&gt;&lt;/span&gt;&lt;/a&gt;
+        &lt;li class=&quot;dropdown&quot;&gt;
+		
+			&lt;a href=&quot;&lt;?php echo $account; ?&gt;&quot; title=&quot;&lt;?php echo $text_merchantAccount; ?&gt;&quot; class=&quot;dropdown-toggle&quot; data-toggle=&quot;dropdown&quot;&gt;
+			
+				&lt;i class=&quot;fa fa-user&quot;&gt;&lt;/i&gt; 
+				
+				&lt;span class=&quot;hidden-xs hidden-sm hidden-md&quot;&gt;&lt;?php echo $text_merchantAccount; ?&gt;&lt;/span&gt;
+				
+				&lt;span class=&quot;caret&quot;&gt;&lt;/span&gt;
+				
+			&lt;/a&gt;
+			
           &lt;ul class=&quot;dropdown-menu dropdown-menu-right&quot;&gt;
+		  
             &lt;?php if ($logged) { ?&gt;
+			
             &lt;li&gt;&lt;a href=&quot;&lt;?php echo $account; ?&gt;&quot;&gt;&lt;?php echo $text_merchantAccount; ?&gt;&lt;/a&gt;&lt;/li&gt;
+			
             &lt;li&gt;&lt;a href=&quot;&lt;?php echo $order; ?&gt;&quot;&gt;&lt;?php echo $text_order; ?&gt;&lt;/a&gt;&lt;/li&gt;
+			
             &lt;li&gt;&lt;a href=&quot;&lt;?php echo $transaction; ?&gt;&quot;&gt;&lt;?php echo $text_transaction; ?&gt;&lt;/a&gt;&lt;/li&gt;
+			
             &lt;li&gt;&lt;a href=&quot;&lt;?php echo $download; ?&gt;&quot;&gt;&lt;?php echo $text_download; ?&gt;&lt;/a&gt;&lt;/li&gt;
+			
             &lt;li&gt;&lt;a href=&quot;&lt;?php echo $logout; ?&gt;&quot;&gt;&lt;?php echo $text_logout; ?&gt;&lt;/a&gt;&lt;/li&gt;
+			
             &lt;?php } else { ?&gt;
+			
             &lt;li&gt;&lt;a href=&quot;&lt;?php echo $merchantRegister; ?&gt;&quot;&gt;&lt;?php echo $text_merchantRegister; ?&gt;&lt;/a&gt;&lt;/li&gt;
+			
             &lt;li&gt;&lt;a href=&quot;&lt;?php echo $merchantLogin; ?&gt;&quot;&gt;&lt;?php echo $text_merchantLogin; ?&gt;&lt;/a&gt;&lt;/li&gt;
+			
             &lt;?php } ?&gt;
+			
           &lt;/ul&gt;
+		  
         &lt;/li&gt;
 
 
