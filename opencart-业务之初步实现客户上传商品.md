@@ -5,6 +5,7 @@
 由于opencart的oc_product表没有商品上传者的的表示，因此在oc_product表中我们要加入一个uploader字段（int 长度11 不为空），来记录商品的上传者是谁。这样我们就基本解决了客户查看、管理自己上传的商品的问题。
 
 **1.首先，用admin登陆后台，在后台创建一个名为common_vendor的用户组：**
+
 系统设置=>用户管理=>用户群组=>新建
 群组名：common_vendor
 群组查询权限：
@@ -15,6 +16,7 @@ common/filemanager（文件管理，用户上传商品的图片等）
 群组修改权限：同群组查询权限。
 
 **2.创建用户组完以后，我们需要修改客户注册账号的代码，给客户注册的同时开通有上传商品权限的管理员账号。**
+
 修改catalog/model/account/customer.php addCustomer方法，在$customer_id = $this->db->getLastId();上面添加如下代码：
 
 $query_user_group_id = $this->db->query("SELECT USER_GROUP_ID FROM " . DB_PREFIX . "user_group where name='common_vendor'");  //查询名为common_vendor的用户组id
@@ -22,6 +24,7 @@ $this->db->query("INSERT INTO " . DB_PREFIX . "user SET user_group_id = '" . (in
 
 
 **3.在后台修改产品的添加和展示逻辑：**
+
 修改admin/model/catalog/product.php ：
 addProduct方法中，$product_id = $this->db->getLastId(); 上面一行改为：$this->db->query("INSERT INTO " . DB_PREFIX . "product SET model = '" . $this->db->escape($data['model']) . "', sku = '" . $this->db->escape($data['sku']) . "', upc = '" . $this->db->escape($data['upc']) . "', ean = '" . $this->db->escape($data['ean']) . "', jan = '" . $this->db->escape($data['jan']) . "', isbn = '" . $this->db->escape($data['isbn']) . "', mpn = '" . $this->db->escape($data['mpn']) . "', location = '" . $this->db->escape($data['location']) . "', quantity = '" . (int)$data['quantity'] . "', minimum = '" . (int)$data['minimum'] . "', subtract = '" . (int)$data['subtract'] . "', stock_status_id = '" . (int)$data['stock_status_id'] . "', date_available = '" . $this->db->escape($data['date_available']) . "', manufacturer_id = '" . (int)$data['manufacturer_id'] . "', shipping = '" . (int)$data['shipping'] . "', price = '" . (float)$data['price'] . "', points = '" . (int)$data['points'] . "', weight = '" . (float)$data['weight'] . "', weight_class_id = '" . (int)$data['weight_class_id'] . "', length = '" . (float)$data['length'] . "', width = '" . (float)$data['width'] . "', height = '" . (float)$data['height'] . "', length_class_id = '" . (int)$data['length_class_id'] . "', status = '" . (int)$data['status'] . "', tax_class_id = '" . (int)$data['tax_class_id'] . "', sort_order = '" . (int)$data['sort_order'] . "', date_added = NOW(), uploader = ".$this->session->data[user_id]);    //添加uploader字段，以区分上传者。
 
@@ -36,6 +39,7 @@ if(!empty($this->session->data['user_id'])){
 //检查管理员分组来区别查询结果，客户只允许查看自己上传的商品，管理员可以查询所有的商品。
 
 **4.在header中添加跳转到后台的链接**
+
 修改catalog/view/theme/default/template/common/header.tpl 53行下面添加：
 <li><a href="<?php echo $upload; ?>"><?php echo $text_sell; ?></a></li> //跳转链接
 
