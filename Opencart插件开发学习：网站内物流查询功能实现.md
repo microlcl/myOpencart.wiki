@@ -31,12 +31,12 @@ logistic_id(物流单号)
 		'logistic_id'             => $order_query->row['logistic_id']
 	);
 
-### 3.其次再进行Language的操作
+### 3.Language部分
 追加一个物流信息的模块title名字。
 
 	$_['text_logistic_info']    = 'Logistic Info';
 
-### 4.然后是Controller
+### 4.Controller部分
 把从DB取到的物流信息装载进显示模块，
 
 	$data['logistic_com'] = $order_info['logistic_com'];
@@ -46,7 +46,7 @@ logistic_id(物流单号)
 
 	$data['text_logistic_info'] = $this->language->get('text_logistic_info');
 
-### 5.最后进行页面View端的修改
+### 5.VIEW部分
 这里我们需要调用一个第三方提供的物流查询平台，接口参数有我们已经准备好的物流公司ID，物流单号，
 其次是一些排序，返回类型要求之类次要的东西，最主要的是一个key，这个key需要到它的官网上申请，
 要求比较严格，需要提供加载友链的网站才可以审核通过并发放这个key。
@@ -79,7 +79,7 @@ logistic_id(物流单号)
 		print_r($get_content . '<br/>' . $powered);
 	?>
 
-### 6.OK， 实现结束
+### 6.实现结束
 下面是效果图：
 
 ![订单物流查询](http://7xou04.com1.z0.glb.clouddn.com/Logistics%20Info.jpg)
