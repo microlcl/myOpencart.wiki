@@ -17,27 +17,27 @@
 
 下面一个简单的扩展插件：
 
-> <?xml version="1.0" encoding="UTF-8"?>
-> <modification xmlns="https://github.com/vqmod/vqmod"
-> 	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-> 	xsi:schemaLocation="https://github.com/vqmod/vqmod https://raw.githubusercontent.com/vqmod/vqmod/master/vqmod.xsd">
-> 	>
-> 	<id>test_for_vqmod</id>
-> 	<version>1.0.0</version>
-> 	<vqmver>2。5。1。6</vqmver>
-> 	<author>gongbf</author>
-> 	<file name="catalog/view/theme/default/template/common/header.tpl">
-> 		<operation>
-> 			<search position="after">                                             
->                 <![CDATA[
->                   <li><a href="<?php echo $login; ?>"><?php echo $text_login; ?></a></li>
->                 ]]>
-> 			</search>
-> 			<add>
->                 <![CDATA[
->            <li><a href="">hello world!</a></li>
->                 ]]>
-> 			</add>
-> 		</operation>
-> 	</file>
-> </modification>
+`<?xml version="1.0" encoding="UTF-8"?>`
+`<modification xmlns="https://github.com/vqmod/vqmod"`
+	`xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"`
+	`xsi:schemaLocation="https://github.com/vqmod/vqmod https://raw.githubusercontent.com/vqmod/vqmod/master/vqmod.xsd">`
+	`>`
+	`<id>test_for_vqmod</id>`
+	`<version>1.0.0</version>`
+	`<vqmver>2。5。1。6</vqmver>`
+	`<author>gongbf</author>`
+	`<file name="catalog/view/theme/default/template/common/header.tpl">`
+		`<operation>`
+			`<search position="after">                                             `
+                `<![CDATA[`
+                  `<li><a href="<?php echo $login; ?>"><?php echo $text_login; ?></a></li>`
+                `]]>`
+			`</search>`
+			`<add>`
+                `<![CDATA[`
+           `<li><a href="">hello world!</a></li>`
+                `]]>`
+			`</add>`
+		`</operation>`
+	`</file>`
+`</modification>`
