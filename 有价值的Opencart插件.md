@@ -50,7 +50,7 @@ upload zip file appear error ‘could not connect...’
 Solve link:
 
 http://www.opencart.com/index.php?route=extension/extension/info&extension_id=18892
-### 三、网银在线(已测试通过)
+### 三、网银在线
 Download link:
 
 http://www.opencart.com/index.php?route=extension/extension/info&extension_id=20170&path=3&filter_license=0&filter_download_id=37&page=2
@@ -79,3 +79,10 @@ PayPal Payments Standard配置说明:
 
 http://my.oschina.net/u/991572/blog/174165?fromerr=9A0npPTN
 
+### 七、在线交流（本地已测试通过）
+
+download link:
+
+http://www.opencart.com/index.php?route=extension/extension/info&extension_id=16209&filter_search=live%20chat&filter_license=0&page=2
+
+通过完全免费的第三方平台（tawk.to），实现游客跟商家交流。
